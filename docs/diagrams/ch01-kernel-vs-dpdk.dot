@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.35, compound=true, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+
+  subgraph cluster_k {
+    label="Kernel networking (sockets)"; style="rounded,dashed"; color="#999999"; fontcolor="#2c4a75";
+    ka [label="Application\nsend()/recv()"];
+    ks [label="system call + copy\n(sk_buff <-> user buffer)", fillcolor="#fdecea", color="#c0392b"];
+    kn [label="TCP/UDP, IP, netfilter,\nrouting, qdisc"];
+    kd [label="kernel driver\n(ixgbe, ice, mlx5_core)\nIRQ -> NAPI softirq", fillcolor="#fdecea", color="#c0392b"];
+    kh [label="NIC", fillcolor="#fdf0e6", color="#b5652b"];
+    ka -> ks -> kn -> kd -> kh [dir=both];
+  }
+  subgraph cluster_d {
+    label="DPDK (kernel bypass)"; style="rounded,dashed"; color="#999999"; fontcolor="#2c4a75";
+    da [label="Application\nrte_eth_rx_burst()/tx_burst()", fillcolor="#e6f4e6", color="#4a8a4a"];
+    dl [label="DPDK libraries in the process\n(mbuf, mempool, ring, ethdev, flow...)", fillcolor="#e6f4e6", color="#4a8a4a"];
+    dp [label="Poll Mode Driver (user space)\nreads/writes descriptor rings", fillcolor="#e6f4e6", color="#4a8a4a"];
+    dk [label="vfio-pci (setup only:\nBAR mmap, DMA mapping, IOMMU)", fillcolor="#fff4e0", color="#b5852b"];
+    dh [label="NIC", fillcolor="#fdf0e6", color="#b5652b"];
+    da -> dl -> dp [dir=both];
+    dp -> dh [dir=both, label=" MMIO + DMA\n no syscall", penwidth=2, color="#4a8a4a"];
+    dp -> dk [style=dashed, label=" once, at start"];
+    dk -> dh [style=dashed];
+  }
+  {rank=same; ka; da}
+  {rank=same; kh; dh}
+}

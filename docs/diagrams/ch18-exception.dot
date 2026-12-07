@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.25, ranksep=0.4];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  app [label="DPDK application\nfast path on the NIC port", fillcolor="#e6f4e6", color="#4a8a4a"];
+  kni [label="KNI (rte_kni + rte_kni.ko)\nREMOVED in 23.11", fillcolor="#fdecea", color="#c0392b", fontcolor="#c0392b"];
+  vu  [label="virtio-user + vhost-net\n--vdev=virtio_user0,path=/dev/vhost-net\nrecommended replacement"];
+  tap [label="TAP PMD\n--vdev=net_tap0\nsimple, slower"];
+  xdp [label="AF_XDP PMD\nNIC stays on its kernel driver;\nXDP program steers selected flows"];
+  bif [label="Bifurcated driver (mlx5)\nrte_flow isolate mode:\nunmatched traffic -> kernel"];
+  k   [label="Linux network stack\n(ARP, ICMP, SSH, routing daemons, tcpdump)", fillcolor="#f1eafa", color="#7a5aa5"];
+  app -> kni [style=dashed, color="#c0392b"];
+  app -> vu; app -> tap; app -> xdp; app -> bif;
+  kni -> k [style=dashed, color="#c0392b"];
+  vu -> k; tap -> k; xdp -> k; bif -> k;
+}

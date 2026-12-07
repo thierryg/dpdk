@@ -1,0 +1,11 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.28];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5", width=4.8];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  a [label="Application: rte_eth_rx_burst(port, queue, pkts, 32)", fillcolor="#e6f4e6", color="#4a8a4a"];
+  b [label="ethdev (inline): rte_eth_fp_ops[port].rx_pkt_burst(queue_data, pkts, n)\n(+ optional RX callbacks, tracing)"];
+  c [label="PMD burst function, chosen at start: scalar, SSE, AVX2, AVX-512, NEON\n(e.g. ice_recv_pkts_vec_avx2, i40e_recv_scattered_pkts...)"];
+  d [label="Descriptor ring in hugepage memory (DMA)\n+ doorbell register in BAR0 (MMIO)", fillcolor="#fff4e0", color="#b5852b"];
+  e [label="NIC: parser, RSS, flow tables, DMA engine, MAC/PHY", fillcolor="#fdf0e6", color="#b5652b"];
+  a -> b -> c -> d -> e;
+}

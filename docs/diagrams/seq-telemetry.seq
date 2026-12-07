@@ -1,0 +1,12 @@
+title: Telemetry socket protocol
+participant C "client\n(dpdk-telemetry.py,\nGo, Python exporter)" app
+participant T "telemetry thread\nin the DPDK process" host
+participant L "library / app\ncallback" host
+C -> T : connect /var/run/dpdk/<prefix>/dpdk_telemetry.v2 (SOCK_SEQPACKET)
+T --> C : {"version": "DPDK 25.11.1", "pid": 2086, "max_output_len": 16384}
+C -> T : /ethdev/stats,0
+T -> L : callback(cmd, params, data)
+L --> T : rte_tel_data dict (ipackets, opackets, ...)
+T --> C : {"/ethdev/stats": {"ipackets": ..., ...}}
+C -> T : /l2fwd/stats   (command registered by 03-l2fwd-rss)
+T --> C : {"/l2fwd/stats": {"lcore_1": {"rx": ..., "tx": ..., "dropped": ...}}}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1201" height="460" viewBox="0 0 1201 460" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>Handing a NIC to DPDK with VFIO</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="62.0" x2="73.0" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="379.2" y1="62.0" x2="379.2" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="585.5" y1="62.0" x2="585.5" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="711.5" y1="62.0" x2="711.5" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="982.5" y1="62.0" x2="982.5" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="106.0" x2="376.2" y2="106.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="226.1" y="101.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">ip link set eth1 down</text>
+<line x1="73.0" y1="136.0" x2="376.2" y2="136.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="226.1" y="131.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">echo vfio-pci &gt; .../0000:04:00.0/driver_override</text>
+<line x1="73.0" y1="166.0" x2="582.5" y2="166.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="329.3" y="161.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">echo 0000:04:00.0 &gt; /sys/bus/pci/drivers/ixgbe/unbind</text>
+<line x1="585.5" y1="196.0" x2="382.2" y2="196.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="482.4" y="191.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">netdev eth1 removed, IRQs freed</text>
+<line x1="73.0" y1="226.0" x2="376.2" y2="226.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="226.1" y="221.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">echo 0000:04:00.0 &gt; /sys/bus/pci/drivers_probe</text>
+<line x1="379.2" y1="256.0" x2="708.5" y2="256.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="545.4" y="251.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">probe: device joins /dev/vfio/&lt;group&gt;</text>
+<line x1="982.5" y1="286.0" x2="714.5" y2="286.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="847.0" y="281.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">open container, VFIO_SET_IOMMU, open group</text>
+<line x1="982.5" y1="316.0" x2="714.5" y2="316.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="847.0" y="311.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VFIO_IOMMU_MAP_DMA for every hugepage</text>
+<line x1="982.5" y1="346.0" x2="714.5" y2="346.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="847.0" y="341.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">get device fd, mmap BAR0</text>
+<path d="M783.6,354.0 h389.7 l8,8 v12.0 h-397.7 z" fill="#fffbe6" stroke="#c9b458"/>
+<text x="982.5" y="367.5" text-anchor="middle" font-size="9.5" font-style="italic" fill="#4d4520">device now driven from user space; unbind + drivers_probe gives it back</text>
+<rect x="18.0" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">admin</text>
+<text x="73.0" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">(bind-nic.sh)</text>
+<rect x="315.7" y="18" width="127.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="379.2" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">sysfs / PCI core</text>
+<rect x="530.5" y="18" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="585.5" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">kernel driver</text>
+<text x="585.5" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">(ixgbe)</text>
+<rect x="656.5" y="18" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="711.5" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">vfio-pci</text>
+<rect x="927.5" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="982.5" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">DPDK EAL</text>
+<rect x="18.0" y="398" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="416.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">admin</text>
+<text x="73.0" y="431.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">(bind-nic.sh)</text>
+<rect x="315.7" y="398" width="127.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="379.2" y="424.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">sysfs / PCI core</text>
+<rect x="530.5" y="398" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="585.5" y="416.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">kernel driver</text>
+<text x="585.5" y="431.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">(ixgbe)</text>
+<rect x="656.5" y="398" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="711.5" y="424.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">vfio-pci</text>
+<rect x="927.5" y="398" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="982.5" y="424.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">DPDK EAL</text>
+</svg>

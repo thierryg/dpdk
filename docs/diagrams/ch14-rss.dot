@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.15, ranksep=0.45];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  pk  [label="packet\n5-tuple:\nsrc/dst IP,\nsrc/dst port,\nproto", fillcolor="#fdf0e6", color="#b5652b"];
+  h   [label="Toeplitz hash\n(40/52-byte key)\n-> 32-bit hash\n(also stored in\nmbuf->hash.rss)"];
+  reta [label="RETA\nredirection table\n128..512 entries\nindex = hash & (size-1)", shape=record];
+  q0 [label="RX queue 0", fillcolor="#fff4e0", color="#b5852b"]; q1 [label="RX queue 1", fillcolor="#fff4e0", color="#b5852b"];
+  q2 [label="RX queue 2", fillcolor="#fff4e0", color="#b5852b"]; q3 [label="RX queue 3", fillcolor="#fff4e0", color="#b5852b"];
+  l0 [label="lcore 2", fillcolor="#e6f4e6", color="#4a8a4a"]; l1 [label="lcore 3", fillcolor="#e6f4e6", color="#4a8a4a"];
+  l2 [label="lcore 4", fillcolor="#e6f4e6", color="#4a8a4a"]; l3 [label="lcore 5", fillcolor="#e6f4e6", color="#4a8a4a"];
+  pk -> h -> reta;
+  reta -> q0; reta -> q1; reta -> q2; reta -> q3;
+  q0 -> l0; q1 -> l1; q2 -> l2; q3 -> l3;
+}

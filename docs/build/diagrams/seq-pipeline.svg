@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1395" height="406" viewBox="0 0 1395 406" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>Pipeline with rings (04-pipeline-ring)</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="62.0" x2="73.0" y2="344.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="261.6" y1="62.0" x2="261.6" y2="344.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="550.2" y1="62.0" x2="550.2" y2="344.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="844.7" y1="62.0" x2="844.7" y2="344.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="1139.2" y1="62.0" x2="1139.2" y2="344.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="1322.0" y1="62.0" x2="1322.0" y2="344.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="261.6" y1="106.0" x2="76.0" y2="106.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="167.3" y="101.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_eth_rx_burst(): 32 mbufs</text>
+<line x1="261.6" y1="136.0" x2="547.2" y2="136.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="405.9" y="131.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_ring_sp_enqueue_burst() (single producer)</text>
+<line x1="844.7" y1="166.0" x2="553.2" y2="166.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="697.5" y="161.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_ring_mc_dequeue_burst() (CAS on cons_head)</text>
+<path d="M844.7,184.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="878.7" y="193.0" font-size="10.5" fill="#1d1d1f">parse, TTL--, incremental checksum</text>
+<line x1="844.7" y1="232.0" x2="1136.2" y2="232.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="992.0" y="227.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_ring_mp_enqueue_burst() (CAS on prod_head)</text>
+<line x1="1322.0" y1="262.0" x2="1142.2" y2="262.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1230.6" y="257.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_ring_sc_dequeue_burst()</text>
+<line x1="1322.0" y1="292.0" x2="76.0" y2="292.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="697.5" y="287.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_eth_tx_burst(); free what was not sent</text>
+<path d="M391.3,300.0 h309.9 l8,8 v12.0 h-317.9 z" fill="#fffbe6" stroke="#c9b458"/>
+<text x="550.2" y="313.5" text-anchor="middle" font-size="9.5" font-style="italic" fill="#4d4520">full ring = back-pressure: the producer drops and counts</text>
+<rect x="18.0" y="18" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="73.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">NIC</text>
+<rect x="206.6" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="261.6" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">lcore 0</text>
+<text x="261.6" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">RX</text>
+<rect x="495.2" y="18" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="550.2" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">ring</text>
+<text x="550.2" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">rx_to_w</text>
+<rect x="789.7" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="844.7" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">lcores 1..n</text>
+<text x="844.7" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">workers</text>
+<rect x="1084.2" y="18" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="1139.2" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">ring</text>
+<text x="1139.2" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">w_to_tx</text>
+<rect x="1267.0" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="1322.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">lcore n+1</text>
+<text x="1322.0" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">TX</text>
+<rect x="18.0" y="344" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="73.0" y="370.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">NIC</text>
+<rect x="206.6" y="344" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="261.6" y="362.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">lcore 0</text>
+<text x="261.6" y="377.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">RX</text>
+<rect x="495.2" y="344" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="550.2" y="362.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">ring</text>
+<text x="550.2" y="377.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">rx_to_w</text>
+<rect x="789.7" y="344" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="844.7" y="362.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">lcores 1..n</text>
+<text x="844.7" y="377.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">workers</text>
+<rect x="1084.2" y="344" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="1139.2" y="362.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">ring</text>
+<text x="1139.2" y="377.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">w_to_tx</text>
+<rect x="1267.0" y="344" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="1322.0" y="362.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">lcore n+1</text>
+<text x="1322.0" y="377.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">TX</text>
+</svg>

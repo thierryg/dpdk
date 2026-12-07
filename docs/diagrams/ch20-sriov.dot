@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.35, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [dir=both, color="#555555", fontname="DejaVu Sans", fontsize=8.5];
+  vm1 [label="VM 1\nDPDK + iavf PMD\n(VF via VFIO)", fillcolor="#fdecea", color="#c0392b"];
+  vm2 [label="VM 2\nkernel iavf driver", fillcolor="#fdecea", color="#c0392b"];
+  host [label="Host: ice PF driver (kernel) or DPDK PF\nconfigures VF MAC, VLAN, trust, spoof check", fillcolor="#e6f4e6", color="#4a8a4a"];
+  subgraph cluster_nic { label="NIC with SR-IOV (echo 2 > /sys/class/net/eth1/device/sriov_numvfs)"; style="rounded,filled"; fillcolor="#f6faf6"; color="#4a8a4a"; fontname="DejaVu Sans"; fontsize=10;
+    vf1 [label="VF 0\n(own queues,\nown BDF)", fillcolor="#e6f4e6", color="#4a8a4a"];
+    vf2 [label="VF 1", fillcolor="#e6f4e6", color="#4a8a4a"];
+    pf  [label="PF", fillcolor="#dde6f3", color="#4a6fa5"];
+    sw  [label="embedded switch (VEB / eSwitch): MAC/VLAN -> VF", fillcolor="#c9d6ea", color="#4a6fa5", width=4];
+  }
+  vm1 -> vf1 [label=" PCI passthrough"]; vm2 -> vf2; host -> pf;
+  vf1 -> sw; vf2 -> sw; pf -> sw;
+}

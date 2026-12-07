@@ -1,0 +1,12 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.2, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  attr [label="attributes\ningress | egress | transfer\ngroup, priority"];
+  pat  [label="pattern (match)\nETH / VLAN / IPV4 / UDP /\nVXLAN / ETH / IPV4 ... / END\nspec + mask per item"];
+  act  [label="actions\nQUEUE, RSS, DROP, MARK,\nCOUNT, METER, JUMP,\nMODIFY_FIELD, encap/decap,\nPORT_REPRESENTOR... / END"];
+  api  [label="rte_flow_validate()\nrte_flow_create()\n(or template API:\nrte_flow_async_create())", fillcolor="#e6f4e6", color="#4a8a4a"];
+  pmd  [label="PMD translates to\nhardware rules\n(TCAM, hash tables,\nmatch-action stages)", fillcolor="#fff4e0", color="#b5852b"];
+  nic  [label="NIC classifier\n(per packet, at line rate,\nzero CPU)", fillcolor="#fdf0e6", color="#b5652b"];
+  attr -> api; pat -> api; act -> api; api -> pmd -> nic;
+}

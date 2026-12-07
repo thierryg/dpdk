@@ -1,0 +1,11 @@
+title: Sending a packet
+participant L "lcore\n(PMD tx_burst)" app
+participant MEM "Host memory\nring + mbufs" host
+participant NIC "NIC\nDMA engine" peer
+L -> MEM : write TX descriptors: buffer IOVA, length, offload flags
+L -> NIC : write TDT (tail) once for the whole burst (doorbell)
+NIC -> MEM : DMA read descriptors, then packet bytes
+NIC -> NIC : checksum/TSO/VLAN insertion, send on the wire
+NIC -> MEM : write back DD bit (or advance TDH / completion queue)
+L -> MEM : later tx_burst: find completed descriptors (tx_free_thresh)
+L -> MEM : return their mbufs to the mempool (bulk free)

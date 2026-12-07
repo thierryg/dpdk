@@ -1,0 +1,21 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.12, ranksep=0.4, compound=true];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9, width=0.75, height=0.4];
+  edge  [style=invis];
+  subgraph cluster_n0 { label="NUMA node 0 (socket 0) - NIC on its PCIe root"; style="rounded"; color="#4a6fa5"; fontname="DejaVu Sans"; fontsize=10;
+    subgraph cluster_hk0 { label="housekeeping"; style="rounded,filled"; fillcolor="#f3f3f3"; color="#999999";
+      c0 [label="CPU 0\nsystemd, sshd,\nIRQs, RCU", fillcolor="#dddddd", color="#777777", width=1.1]; }
+    subgraph cluster_dp0 { label="isolcpus / nohz_full / rcu_nocbs"; style="rounded,filled"; fillcolor="#f6faf6"; color="#4a8a4a";
+      c1 [label="CPU 1\nmain lcore\n(stats)", fillcolor="#e6f4e6", color="#4a8a4a"];
+      c2 [label="CPU 2\nRX q0", fillcolor="#e6f4e6", color="#4a8a4a"];
+      c3 [label="CPU 3\nRX q1", fillcolor="#e6f4e6", color="#4a8a4a"];
+      c4 [label="CPU 4\nRX q2", fillcolor="#e6f4e6", color="#4a8a4a"];
+      c5 [label="CPU 5\nRX q3", fillcolor="#e6f4e6", color="#4a8a4a"]; }
+    m0 [label="local memory:\nhugepages, mempool,\ndescriptor rings", fillcolor="#fff4e0", color="#b5852b", width=1.4];
+    n0 [label="NIC\n(4 queues)", fillcolor="#fdf0e6", color="#b5652b"];
+  }
+  subgraph cluster_n1 { label="NUMA node 1 (socket 1)"; style="rounded"; color="#4a6fa5"; fontname="DejaVu Sans"; fontsize=10;
+    c8 [label="CPU 8-15\nother work, or a\nsecond NIC + lcores", fillcolor="#eef3fb", color="#4a6fa5", width=1.4]; }
+  c0 -> c1 -> c2 -> c3 -> c4 -> c5 -> m0 -> n0;
+  n0 -> c8;
+}

@@ -1,0 +1,17 @@
+# /etc/systemd/system/dev-hugepages1G.mount
+# hugetlbfs mount for 1 GiB pages (systemd already mounts /dev/hugepages
+# for the default size). Enable: systemctl enable --now dev-hugepages1G.mount
+[Unit]
+Description=1 GiB huge pages file system
+DefaultDependencies=no
+Before=sysinit.target
+ConditionPathExists=/sys/kernel/mm/hugepages/hugepages-1048576kB
+
+[Mount]
+What=hugetlbfs
+Where=/dev/hugepages1G
+Type=hugetlbfs
+Options=pagesize=1G,mode=1770,gid=dpdk
+
+[Install]
+WantedBy=sysinit.target

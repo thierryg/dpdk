@@ -1,0 +1,28 @@
+# /etc/systemd/system/dpdk-app.service - run a DPDK application as a service.
+#
+# The process does not need full root: VFIO access is given through the
+# device nodes and capabilities. Adjust the PCI address, the lcores and the
+# binary. User "dpdk" must own /dev/vfio/<group> (udev rule, e.g.
+# SUBSYSTEM=="vfio", GROUP="dpdk", MODE="0660") and the hugetlbfs mount.
+[Unit]
+Description=DPDK forwarder
+After=network-pre.target dpdk-hugepages.service dev-hugepages1G.mount
+Requires=dpdk-hugepages.service
+
+[Service]
+Type=simple
+User=dpdk
+Group=dpdk
+# IPC_LOCK: lock hugepages; SYS_RAWIO: some PMDs / PA mode; NET_ADMIN: TAP, AF_XDP
+AmbientCapabilities=CAP_IPC_LOCK CAP_SYS_RAWIO CAP_NET_ADMIN
+LimitMEMLOCK=infinity
+# Keep the service's own threads off the housekeeping CPUs it is not given:
+CPUAffinity=2-7
+ExecStartPre=/usr/local/sbin/bind-nic.sh bind 0000:01:00.0
+ExecStart=/usr/local/bin/03-l2fwd-rss -l 2-7 -a 0000:01:00.0 --file-prefix=fwd --huge-dir=/dev/hugepages1G
+Restart=on-failure
+RuntimeDirectory=dpdk
+RuntimeDirectoryPreserve=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+# /etc/systemd/system/dpdk-hugepages.service
+# Reserve hugepages per NUMA node early at boot, before the DPDK service.
+# (The kernel command line spreads hugepages= evenly over the nodes; this
+#  unit gives an exact per-node split at run time, 2 MiB pages here.)
+# Recent kernels also accept a per-node boot syntax: hugepages=0:1024,1:512
+# (check Documentation/admin-guide/kernel-parameters.txt of your kernel)
+[Unit]
+Description=Reserve hugepages for DPDK
+DefaultDependencies=no
+After=sysinit.target local-fs.target
+Before=dpdk-app.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'echo 1024 > /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages'
+ExecStart=/bin/sh -c 'echo 1024 > /sys/devices/system/node/node1/hugepages/hugepages-2048kB/nr_hugepages'
+
+[Install]
+WantedBy=sysinit.target

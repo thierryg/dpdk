@@ -1,0 +1,18 @@
+title: Receiving a packet (descriptor ring, DMA, polling)
+participant L "lcore\n(PMD rx_burst)" app
+participant MEM "Host memory\nring + mbufs" host
+participant NIC "NIC\nDMA engine" peer
+phase : setup (once)
+L -> MEM : fill descriptors with free mbuf addresses (IOVA)
+L -> NIC : write RDT (tail): descriptors 0..N-1 belong to the NIC
+phase : packet arrives
+NIC -> NIC : RX FIFO, parser, RSS hash, checksum check
+NIC -> MEM : DMA packet bytes into the mbuf of descriptor RDH
+NIC -> MEM : DMA write-back: length, status (DD bit), RSS hash, flags
+NIC -> NIC : RDH = RDH + 1
+phase : rte_eth_rx_burst() (no interrupt)
+L -> MEM : read next descriptor: DD set?
+L -> L : convert write-back into mbuf fields (pkt_len, hash.rss, ol_flags)
+L -> MEM : replace the mbuf in the descriptor by a fresh one from the mempool
+L -> NIC : every rx_free_thresh: write RDT (one MMIO store for many packets)
+note L : returns up to 32 mbufs to the application

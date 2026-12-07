@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1204" height="454" viewBox="0 0 1204 454" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>The same packet through the kernel stack</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="62.0" x2="73.0" y2="392.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="305.3" y1="62.0" x2="305.3" y2="392.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="617.4" y1="62.0" x2="617.4" y2="392.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="982.4" y1="62.0" x2="982.4" y2="392.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<path d="M73.0,94.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="107.0" y="103.0" font-size="10.5" fill="#1d1d1f">DMA packet into a kernel buffer</text>
+<line x1="73.0" y1="142.0" x2="302.3" y2="142.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="189.1" y="137.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">MSI-X interrupt (hard IRQ)</text>
+<path d="M305.3,160.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="339.3" y="169.0" font-size="10.5" fill="#1d1d1f">mask IRQ, schedule NAPI (softirq)</text>
+<path d="M305.3,196.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="339.3" y="205.0" font-size="10.5" fill="#1d1d1f">NAPI poll: build sk_buff, GRO</text>
+<line x1="305.3" y1="244.0" x2="614.4" y2="244.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="461.3" y="239.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">netif_receive_skb: netfilter, routing, UDP lookup</text>
+<path d="M617.4,262.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="651.4" y="271.0" font-size="10.5" fill="#1d1d1f">queue skb on the socket, wake the reader</text>
+<line x1="982.4" y1="310.0" x2="620.4" y2="310.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="799.9" y="305.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">recvfrom() system call (context switch if it was sleeping)</text>
+<line x1="617.4" y1="340.0" x2="979.4" y2="340.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="799.9" y="335.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">copy payload to the user buffer, free skb</text>
+<path d="M780.9,348.0 h395.0 l8,8 v12.0 h-403.0 z" fill="#fffbe6" stroke="#c9b458"/>
+<text x="982.4" y="361.5" text-anchor="middle" font-size="9.5" font-style="italic" fill="#4d4520">cost: IRQ + softirq + syscall + copy + wakeup, per packet or small batch</text>
+<rect x="18.0" y="18" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="73.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">NIC</text>
+<rect x="250.3" y="18" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="305.3" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">kernel driver</text>
+<text x="305.3" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">+ NAPI</text>
+<rect x="562.4" y="18" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="617.4" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">IP/UDP stack</text>
+<text x="617.4" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">socket</text>
+<rect x="927.4" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="982.4" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">application</text>
+<rect x="18.0" y="392" width="110.0" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="73.0" y="418.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">NIC</text>
+<rect x="250.3" y="392" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="305.3" y="410.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">kernel driver</text>
+<text x="305.3" y="425.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">+ NAPI</text>
+<rect x="562.4" y="392" width="110.0" height="44" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="617.4" y="410.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">IP/UDP stack</text>
+<text x="617.4" y="425.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">socket</text>
+<rect x="927.4" y="392" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="982.4" y="418.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">application</text>
+</svg>

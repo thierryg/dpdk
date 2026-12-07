@@ -1,0 +1,15 @@
+title: Pipeline with rings (04-pipeline-ring)
+participant NIC "NIC" peer
+participant RX "lcore 0\nRX" app
+participant R1 "ring\nrx_to_w" host
+participant W "lcores 1..n\nworkers" app
+participant R2 "ring\nw_to_tx" host
+participant TX "lcore n+1\nTX" app
+RX -> NIC : rte_eth_rx_burst(): 32 mbufs
+RX -> R1 : rte_ring_sp_enqueue_burst() (single producer)
+W -> R1 : rte_ring_mc_dequeue_burst() (CAS on cons_head)
+W -> W : parse, TTL--, incremental checksum
+W -> R2 : rte_ring_mp_enqueue_burst() (CAS on prod_head)
+TX -> R2 : rte_ring_sc_dequeue_burst()
+TX -> NIC : rte_eth_tx_burst(); free what was not sent
+note R1 : full ring = back-pressure: the producer drops and counts

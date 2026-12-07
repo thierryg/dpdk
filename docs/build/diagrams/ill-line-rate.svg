@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>Time budget per 64-byte packet at line rate</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1000" height="470" fill="white"/>
+<text x="120.0" y="26.0" font-size="13" text-anchor="start" fill="#2c4a75" font-weight="bold" font-style="normal">Time available per 64-byte frame (84 bytes on the wire) - log scale</text>
+<line x1="186.9" y1="44.0" x2="186.9" y2="418.0" stroke="#dde3ea" stroke-width="1"/>
+<text x="186.9" y="432.0" font-size="10" text-anchor="middle" fill="#8a8f98" font-weight="normal" font-style="normal">1 ns</text>
+<line x1="409.3" y1="44.0" x2="409.3" y2="418.0" stroke="#dde3ea" stroke-width="1"/>
+<text x="409.3" y="432.0" font-size="10" text-anchor="middle" fill="#8a8f98" font-weight="normal" font-style="normal">10 ns</text>
+<line x1="631.6" y1="44.0" x2="631.6" y2="418.0" stroke="#dde3ea" stroke-width="1"/>
+<text x="631.6" y="432.0" font-size="10" text-anchor="middle" fill="#8a8f98" font-weight="normal" font-style="normal">100 ns</text>
+<line x1="853.9" y1="44.0" x2="853.9" y2="418.0" stroke="#dde3ea" stroke-width="1"/>
+<text x="853.9" y="432.0" font-size="10" text-anchor="middle" fill="#8a8f98" font-weight="normal" font-style="normal">1000 ns</text>
+<line x1="186.9" y1="40.0" x2="186.9" y2="440.0" stroke="#4a8a4a" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="190.9" y="448.0" font-size="10" text-anchor="start" fill="#4a8a4a" font-weight="normal" font-style="normal">L1 hit ~1 ns</text>
+<line x1="448.4" y1="40.0" x2="448.4" y2="440.0" stroke="#4a8a4a" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="452.4" y="462.0" font-size="10" text-anchor="start" fill="#4a8a4a" font-weight="normal" font-style="normal">L3 hit ~15 ns</text>
+<line x1="621.4" y1="40.0" x2="621.4" y2="440.0" stroke="#d9822b" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="625.4" y="448.0" font-size="10" text-anchor="start" fill="#d9822b" font-weight="normal" font-style="normal">local DRAM ~90 ns</text>
+<line x1="698.5" y1="40.0" x2="698.5" y2="440.0" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="702.5" y="462.0" font-size="10" text-anchor="start" fill="#c0392b" font-weight="normal" font-style="normal">syscall + copy ~200 ns</text>
+<line x1="893.1" y1="40.0" x2="893.1" y2="440.0" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="897.1" y="448.0" font-size="10" text-anchor="start" fill="#c0392b" font-weight="normal" font-style="normal">context switch ~1.5 us</text>
+<text x="110.0" y="71.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">1 GbE</text>
+<rect x="120.0" y="50.0" width="695.5" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="807.5" y="71.0" font-size="11" text-anchor="end" fill="white" font-weight="bold" font-style="normal">672.00 ns   1.49 Mpps</text>
+<text x="110.0" y="117.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">10 GbE</text>
+<rect x="120.0" y="96.0" width="473.2" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="585.2" y="117.0" font-size="11" text-anchor="end" fill="white" font-weight="bold" font-style="normal">67.20 ns   14.88 Mpps</text>
+<text x="110.0" y="163.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">25 GbE</text>
+<rect x="120.0" y="142.0" width="384.7" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="496.7" y="163.0" font-size="11" text-anchor="end" fill="white" font-weight="bold" font-style="normal">26.88 ns   37.20 Mpps</text>
+<text x="110.0" y="209.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">40 GbE</text>
+<rect x="120.0" y="188.0" width="339.4" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="451.4" y="209.0" font-size="11" text-anchor="end" fill="white" font-weight="bold" font-style="normal">16.80 ns   59.52 Mpps</text>
+<text x="110.0" y="255.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">100 GbE</text>
+<rect x="120.0" y="234.0" width="250.9" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="362.9" y="255.0" font-size="11" text-anchor="end" fill="white" font-weight="bold" font-style="normal">6.72 ns   148.81 Mpps</text>
+<text x="110.0" y="301.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">200 GbE</text>
+<rect x="120.0" y="280.0" width="183.9" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="311.9" y="301.0" font-size="11" text-anchor="start" fill="#2c4a75" font-weight="bold" font-style="normal">3.36 ns   297.62 Mpps</text>
+<text x="110.0" y="347.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">400 GbE</text>
+<rect x="120.0" y="326.0" width="117.0" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="245.0" y="347.0" font-size="11" text-anchor="start" fill="#2c4a75" font-weight="bold" font-style="normal">1.68 ns   595.24 Mpps</text>
+<text x="110.0" y="393.0" font-size="12" text-anchor="end" fill="#1d1d1f" font-weight="bold" font-style="normal">800 GbE</text>
+<rect x="120.0" y="372.0" width="50.1" height="34.0" rx="3" fill="#4a6fa5" stroke="none" stroke-width="1" />
+<text x="178.1" y="393.0" font-size="11" text-anchor="start" fill="#2c4a75" font-weight="bold" font-style="normal">0.84 ns   1190.48 Mpps</text>
+</svg>

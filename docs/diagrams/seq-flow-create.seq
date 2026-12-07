@@ -1,0 +1,15 @@
+title: Installing a hardware flow rule
+participant APP "application" app
+participant FL "librte_ethdev\nrte_flow" host
+participant PMD "PMD (ice, mlx5...)" ctrl
+participant NIC "NIC classifier" peer
+APP -> FL : rte_flow_validate(port, attr, pattern, actions, &err)
+FL -> PMD : flow_ops->validate
+PMD --> APP : 0, or -ENOTSUP + err.message ("action not supported")
+APP -> FL : rte_flow_create(...)
+FL -> PMD : flow_ops->create: translate items/actions
+PMD -> NIC : write rule (switch filter, FDIR, ACL, hash table...)
+PMD --> APP : struct rte_flow * handle
+NIC -> NIC : every matching packet: queue 1, MARK 0x53, COUNT
+APP -> FL : rte_flow_query(COUNT) -> hits, bytes
+APP -> FL : rte_flow_destroy() / rte_flow_flush()

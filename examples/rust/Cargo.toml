@@ -1,0 +1,23 @@
+[package]
+name = "dpdk-examples"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "DPDK from Rust through a small C shim (examples of 'DPDK on Linux')"
+license = "BSD-3-Clause"
+publish = false
+
+[build-dependencies]
+cc = "1"
+
+[[bin]]
+name = "fwd"
+path = "src/bin/fwd.rs"
+
+[[bin]]
+name = "flowstat"
+path = "src/bin/flowstat.rs"
+
+[profile.release]
+debug = 1
+lto = "thin"

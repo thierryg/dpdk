@@ -1,0 +1,18 @@
+# /boot/extlinux/extlinux.conf - U-Boot "distro boot" on an arm64 board
+# (NXP Layerscape/i.MX, Marvell OCTEON/CN10K, Ampere, Raspberry Pi 4/5 with
+# U-Boot...). U-Boot reads this file and passes "append" as the kernel
+# command line. Without extlinux, set it in the U-Boot shell:
+#   => setenv bootargs "${bootargs} hugepagesz=1G hugepages=2 ..."
+#   => saveenv
+# or from Linux with fw_setenv (libubootenv / u-boot-tools).
+#
+# arm64 notes: IOMMU = SMMU (iommu.passthrough=1 for host devices);
+# hugepage sizes are 64K/2M/32M/1G with 4K base pages (16M/512M with 64K pages).
+default dpdk
+timeout 3
+
+label dpdk
+    kernel /Image
+    fdtdir /dtbs/
+    initrd /initrd.img
+    append root=/dev/mmcblk0p2 rw rootwait console=ttyAMA0,115200 default_hugepagesz=1G hugepagesz=1G hugepages=2 iommu.passthrough=1 isolcpus=managed_irq,domain,2-3 nohz_full=2-3 rcu_nocbs=2-3 irqaffinity=0-1

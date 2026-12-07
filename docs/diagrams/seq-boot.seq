@@ -1,0 +1,26 @@
+title: From power-on to the first rte_eth_rx_burst()
+participant FW "Firmware\nUEFI / U-Boot" ctrl
+participant BL "Bootloader\nGRUB / systemd-boot" ctrl
+participant K "Linux kernel" kernel
+participant SD "systemd\n(user space)" host
+participant APP "DPDK app\nEAL + PMD" app
+participant NIC "NIC" peer
+phase : firmware and bootloader
+FW -> FW : enable VT-d / AMD-Vi, SR-IOV, set C-states
+FW -> BL : load bootloader
+BL -> K : kernel + initrd + command line (hugepages=, intel_iommu=on, isolcpus=...)
+phase : kernel early boot
+K -> K : reserve hugepages (before memory fragments)
+K -> K : IOMMU init, build IOMMU groups
+K -> K : housekeeping masks: isolcpus, nohz_full, rcu_nocbs, irqaffinity
+K -> NIC : probe with the kernel driver (ice, ixgbe...)
+phase : user space
+K -> SD : start init
+SD -> SD : mount hugetlbfs, sysctl, tuned profile
+SD -> K : modprobe vfio-pci; driver_override + unbind + drivers_probe
+K -> NIC : vfio-pci owns the device (no netdev any more)
+SD -> APP : start dpdk-app.service
+phase : application start
+APP -> K : rte_eal_init(): mmap hugepages, open /dev/vfio, pin lcores
+APP -> NIC : mmap BAR0, map DMA, configure queues, start
+APP -> NIC : rte_eth_rx_burst() polls descriptors (no syscall)

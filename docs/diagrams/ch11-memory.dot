@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.3];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  hp  [label="hugepages (hugetlbfs files or memfd)\n2 MiB / 1 GiB, per NUMA node", fillcolor="#fff4e0", color="#b5852b"];
+  ms  [label="memseg lists (per node, per page size)\nVA reserved up front, pages mapped on demand\n(dynamic mode) or all at start (--legacy-mem)"];
+  heap [label="malloc heaps (one per node)\nrte_malloc_socket(), rte_zmalloc()"];
+  mz  [label="memzones: named, IOVA-contiguous areas\nrte_memzone_reserve() - descriptor rings, rings"];
+  mp  [label="rte_mempool: fixed-size objects\nring of free objects + per-lcore cache"];
+  mb  [label="rte_mbuf pool: rte_pktmbuf_pool_create()\nmbuf header + headroom + data room", fillcolor="#e6f4e6", color="#4a8a4a"];
+  rx  [label="RX/TX descriptor rings of the PMD\n(memzones, DMA-mapped)", fillcolor="#fdf0e6", color="#b5652b"];
+  hp -> ms -> heap; heap -> mz; heap -> mp; mp -> mb; mz -> rx;
+  mb -> rx [label=" buffer addresses\n(buf_iova) in descriptors", style=dashed];
+}

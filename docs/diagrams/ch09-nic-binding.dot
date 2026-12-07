@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.5, ranksep=0.9];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  kd [label="Kernel driver\n(ixgbe, i40e, ice...)\nnetdev eth1 exists\nIRQs, sk_buff path"];
+  un [label="Unbound\n(no driver)", fillcolor="#f3f3f3", color="#888888"];
+  vf [label="vfio-pci\n/dev/vfio/<group>\nIOMMU protected", fillcolor="#e6f4e6", color="#4a8a4a"];
+  ui [label="uio_pci_generic / igb_uio\n/dev/uioN\nno IOMMU protection", fillcolor="#fdecea", color="#c0392b"];
+  bf [label="Bifurcated (mlx5)\nkernel driver stays bound;\nDPDK uses rdma-core verbs,\nflows split by rte_flow", fillcolor="#fff4e0", color="#b5852b"];
+  kd -> un [label="echo BDF > driver/unbind"];
+  un -> vf [label="driver_override=vfio-pci\n+ drivers_probe"];
+  un -> ui [label="driver_override=uio_pci_generic"];
+  vf -> un [label="unbind"]; ui -> un [label="unbind"];
+  un -> kd [label="driver_override=\"\"\n+ drivers_probe"];
+  kd -> bf [label="nothing to do\n(mlx5_core + ib_uverbs)", style=dashed];
+}

@@ -1,0 +1,17 @@
+title: Configure and start an ethdev port
+participant APP "Application" app
+participant ETH "librte_ethdev" host
+participant PMD "PMD" ctrl
+participant NIC "NIC" peer
+APP -> ETH : rte_pktmbuf_pool_create("pool", n, cache, 0, 2176, socket)
+APP -> ETH : rte_eth_dev_info_get(): queues, offloads, descriptor limits
+APP -> ETH : rte_eth_dev_configure(port, nb_rxq, nb_txq, &conf)
+ETH -> PMD : dev_configure: RSS, offloads, MTU
+APP -> ETH : rte_eth_rx_queue_setup(port, q, nb_desc, socket, &rxconf, pool)
+ETH -> PMD : allocate descriptor ring (memzone), fill it with mbufs
+APP -> ETH : rte_eth_tx_queue_setup(port, q, nb_desc, socket, &txconf)
+APP -> ETH : rte_eth_dev_start(port)
+PMD -> NIC : program ring base/length, head/tail registers, enable queues
+PMD -> NIC : link up
+APP -> ETH : rte_flow_create() (optional: rules need a started port on most PMDs)
+note APP : then: while (!quit) { rx_burst; process; tx_burst; }

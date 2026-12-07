@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.2, ranksep=0.25];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5", width=1.5];
+  edge  [color="#4a6fa5", arrowsize=0.6];
+  t2010 [label="2010\nIntel DPDK\n(Venky Venkatesan)"];
+  t2013 [label="2013\ndpdk.org, open source\n(BSD), 6WIND"];
+  t2014 [label="2014-2016\nnon-Intel NICs, POWER,\nARM, Mellanox, Cavium"];
+  t2017 [label="2017\nLinux Foundation\nproject"];
+  t2020 [label="20.11\nmeson only, igb_uio\nmoved out, main/worker"];
+  t2022 [label="22.11\nKNI deprecated"];
+  t2023 [label="23.11\nKNI removed,\nC11 required"];
+  t2025 [label="25.11 LTS\n(Nov 2025)", fillcolor="#e6f4e6", color="#4a8a4a"];
+  t2026 [label="26.03, 26.07\n26.11 (LTS)\nscheduled Nov 2026", fillcolor="#fff4e0", color="#b5852b"];
+  t2010 -> t2013 -> t2014 -> t2017 -> t2020 -> t2022 -> t2023 -> t2025 -> t2026;
+}

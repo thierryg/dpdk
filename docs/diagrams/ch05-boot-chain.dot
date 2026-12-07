@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.25, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [fontname="DejaVu Sans", fontsize=8.5, color="#555555"];
+  fw  [label="Firmware\nUEFI / BIOS / U-Boot SPL\nVT-d/AMD-Vi, SR-IOV,\nC-states, turbo", fillcolor="#f1eafa", color="#7a5aa5"];
+  bl  [label="Bootloader\nGRUB 2 | systemd-boot | UKI\nU-Boot extlinux | RPi firmware", fillcolor="#fff4e0", color="#b5852b"];
+  k   [label="Kernel early boot\nparses /proc/cmdline"];
+  hp  [label="hugepages=\nreserved before\nmemory fragments"];
+  io  [label="intel_iommu=on\niommu=pt\n-> IOMMU groups"];
+  iso [label="isolcpus= nohz_full=\nrcu_nocbs= irqaffinity=\n-> quiet cores"];
+  us  [label="User space\nsystemd: mount hugetlbfs,\nmodprobe vfio-pci, bind NIC"];
+  app [label="DPDK application\nrte_eal_init(): maps hugepages,\nopens VFIO, pins lcores", fillcolor="#e6f4e6", color="#4a8a4a"];
+  fw -> bl [label="loads"];
+  bl -> k  [label="kernel command line"];
+  k -> hp; k -> io; k -> iso;
+  hp -> us; io -> us; iso -> us;
+  us -> app;
+}

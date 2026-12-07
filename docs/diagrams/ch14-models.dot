@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.25, ranksep=0.4];
+  node  [fontname="DejaVu Sans", fontsize=9.5];
+  edge  [color="#555555"];
+  subgraph cluster_rtc { label="Run-to-completion"; style="rounded"; color="#4a6fa5"; fontname="DejaVu Sans";
+    node [shape=box, style="rounded,filled"];
+    p1 [label="port 0\nqueue 0", fillcolor="#fdf0e6", color="#b5652b"];
+    p2 [label="port 0\nqueue 1", fillcolor="#fdf0e6", color="#b5652b"];
+    r1 [label="lcore 1\nRX -> parse -> lookup\n-> modify -> TX", fillcolor="#e6f4e6", color="#4a8a4a"];
+    r2 [label="lcore 2\nRX -> parse -> lookup\n-> modify -> TX", fillcolor="#e6f4e6", color="#4a8a4a"];
+    p1 -> r1 [dir=both]; p2 -> r2 [dir=both];
+  }
+  subgraph cluster_pipe { label="Pipeline"; style="rounded"; color="#4a6fa5"; fontname="DejaVu Sans";
+    node [shape=box, style="rounded,filled"];
+    q1 [label="port 0", fillcolor="#fdf0e6", color="#b5652b"];
+    s1 [label="lcore 1\nRX + classify", fillcolor="#e6f4e6", color="#4a8a4a"];
+    g1 [label="rte_ring", shape=cylinder, fillcolor="#eef3fb", color="#4a6fa5"];
+    s2 [label="lcores 2-3\nworkers\n(NAT, FW, DPI)", fillcolor="#e6f4e6", color="#4a8a4a"];
+    g2 [label="rte_ring", shape=cylinder, fillcolor="#eef3fb", color="#4a6fa5"];
+    s3 [label="lcore 4\nTX", fillcolor="#e6f4e6", color="#4a8a4a"];
+    q2 [label="port 1", fillcolor="#fdf0e6", color="#b5652b"];
+    q1 -> s1 -> g1 -> s2 -> g2 -> s3 -> q2;
+  }
+}

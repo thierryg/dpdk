@@ -1,0 +1,20 @@
+title: What rte_eal_init() does
+participant APP "Application" app
+participant EAL "EAL" host
+participant KER "Kernel\n(sysfs, hugetlbfs, VFIO)" kernel
+participant DRV "PMD" ctrl
+APP -> EAL : rte_eal_init(argc, argv)
+EAL -> EAL : parse options (-l, -a, --vdev, --file-prefix, --in-memory...)
+EAL -> KER : read /sys/devices/system/cpu, node: build lcore and NUMA maps
+EAL -> EAL : create /var/run/dpdk/<prefix>/ (config, mp_socket) - primary only
+EAL -> KER : read /sys/kernel/mm/hugepages: page sizes and counts
+EAL -> KER : reserve VA space, mmap hugepages (hugetlbfs file or memfd)
+EAL -> EAL : choose IOVA mode (VA if every device allows it and an IOMMU exists)
+EAL -> KER : scan /sys/bus/pci/devices (and vdev arguments)
+EAL -> KER : VFIO: open container + groups, map all memory for DMA
+EAL -> DRV : probe each matching device (driver registered by RTE_PMD_REGISTER_PCI)
+DRV -> KER : mmap BARs through the VFIO device fd
+DRV --> EAL : ethdev port allocated (port id)
+EAL -> EAL : start control threads (interrupts, mp channel, telemetry)
+EAL -> EAL : create one pthread per worker lcore, pinned, waiting
+EAL --> APP : number of parsed arguments

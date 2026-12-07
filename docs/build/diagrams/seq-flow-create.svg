@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1401" height="460" viewBox="0 0 1401 460" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>Installing a hardware flow rule</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="62.0" x2="73.0" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="408.6" y1="62.0" x2="408.6" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="673.7" y1="62.0" x2="673.7" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="1003.5" y1="62.0" x2="1003.5" y2="398.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="106.0" x2="405.6" y2="106.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="240.8" y="101.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_flow_validate(port, attr, pattern, actions, &amp;err)</text>
+<line x1="408.6" y1="136.0" x2="670.7" y2="136.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="541.2" y="131.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">flow_ops-&gt;validate</text>
+<line x1="673.7" y1="166.0" x2="76.0" y2="166.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="373.4" y="161.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">0, or -ENOTSUP + err.message (&quot;action not supported&quot;)</text>
+<line x1="73.0" y1="196.0" x2="405.6" y2="196.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="240.8" y="191.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_flow_create(...)</text>
+<line x1="408.6" y1="226.0" x2="670.7" y2="226.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="541.2" y="221.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">flow_ops-&gt;create: translate items/actions</text>
+<line x1="673.7" y1="256.0" x2="1000.5" y2="256.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="838.6" y="251.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">write rule (switch filter, FDIR, ACL, hash table...)</text>
+<line x1="673.7" y1="286.0" x2="76.0" y2="286.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="373.4" y="281.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">struct rte_flow * handle</text>
+<path d="M1003.5,304.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1037.5" y="313.0" font-size="10.5" fill="#1d1d1f">every matching packet: queue 1, MARK 0x53, COUNT</text>
+<line x1="73.0" y1="352.0" x2="405.6" y2="352.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="240.8" y="347.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_flow_query(COUNT) -&gt; hits, bytes</text>
+<line x1="73.0" y1="382.0" x2="405.6" y2="382.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="240.8" y="377.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">rte_flow_destroy() / rte_flow_flush()</text>
+<rect x="18.0" y="18" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">application</text>
+<rect x="353.6" y="18" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="408.6" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">librte_ethdev</text>
+<text x="408.6" y="51.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">rte_flow</text>
+<rect x="603.8" y="18" width="139.9" height="44" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="673.7" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">PMD (ice, mlx5...)</text>
+<rect x="946.4" y="18" width="114.2" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="1003.5" y="44.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">NIC classifier</text>
+<rect x="18.0" y="398" width="110.0" height="44" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="424.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">application</text>
+<rect x="353.6" y="398" width="110.0" height="44" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="408.6" y="416.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">librte_ethdev</text>
+<text x="408.6" y="431.5" text-anchor="middle" font-size="10.0" fill="#1d2b40">rte_flow</text>
+<rect x="603.8" y="398" width="139.9" height="44" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="673.7" y="424.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">PMD (ice, mlx5...)</text>
+<rect x="946.4" y="398" width="114.2" height="44" rx="7" fill="#f1eafa" stroke="#7a5aa5" stroke-width="1.2"/>
+<text x="1003.5" y="424.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">NIC classifier</text>
+</svg>

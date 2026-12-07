@@ -1,0 +1,14 @@
+title: The same packet through the kernel stack
+participant NIC "NIC" peer
+participant DRV "kernel driver\n+ NAPI" kernel
+participant STK "IP/UDP stack\nsocket" kernel
+participant APP "application" app
+NIC -> NIC : DMA packet into a kernel buffer
+NIC -> DRV : MSI-X interrupt (hard IRQ)
+DRV -> DRV : mask IRQ, schedule NAPI (softirq)
+DRV -> DRV : NAPI poll: build sk_buff, GRO
+DRV -> STK : netif_receive_skb: netfilter, routing, UDP lookup
+STK -> STK : queue skb on the socket, wake the reader
+APP -> STK : recvfrom() system call (context switch if it was sleeping)
+STK --> APP : copy payload to the user buffer, free skb
+note APP : cost: IRQ + softirq + syscall + copy + wakeup, per packet or small batch

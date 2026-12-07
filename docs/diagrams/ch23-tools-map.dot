@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.12, ranksep=0.5];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9, fillcolor="#eef3fb", color="#4a6fa5"];
+  edge  [color="#999999", arrowhead=none];
+  root [label="DPDK\ntools", shape=ellipse, fillcolor="#fff4e0", color="#b5852b", fontsize=11];
+  setup [label="Host setup", fillcolor="#dde6f3"]; run [label="Run & test", fillcolor="#dde6f3"];
+  obs [label="Observe", fillcolor="#dde6f3"]; gen [label="Generate\ntraffic", fillcolor="#dde6f3"];
+  dev [label="Develop", fillcolor="#dde6f3"]; virt [label="Virtualize", fillcolor="#dde6f3"];
+  root -> setup; root -> run; root -> obs; root -> gen; root -> dev; root -> virt;
+  setup -> {s1 [label="dpdk-devbind.py"]; s2 [label="dpdk-hugepages.py"]; s3 [label="driverctl, lspci,\nethtool, numactl"]; s4 [label="tuned, grubby,\nkernelstub"]};
+  run -> {r1 [label="dpdk-testpmd"]; r2 [label="l2fwd, l3fwd,\nl3fwd-power, ipsec-secgw"]; r3 [label="dpdk-test,\nDTS"]};
+  obs -> {o1 [label="dpdk-telemetry.py"]; o2 [label="dpdk-proc-info"]; o3 [label="dpdk-dumpcap,\ndpdk-pdump"]; o4 [label="perf, flamegraph,\ntrace-cmd"]};
+  gen -> {g1 [label="pktgen-dpdk"]; g2 [label="TRex"]; g3 [label="MoonGen"]; g4 [label="Scapy\n(functional)"]};
+  dev -> {d1 [label="meson + ninja,\npkg-config"]; d2 [label="dpdk-pmdinfo.py"]; d3 [label="gdb, ASan\n(-Db_sanitize)"]; d4 [label="dpdk-test-flow-perf,\ntest-crypto-perf"]};
+  virt -> {v1 [label="QEMU vhost-user,\nvirtio-user"]; v2 [label="OVS-DPDK, VPP"]; v3 [label="SR-IOV VFs,\nSPDK"]};
+}

@@ -1,0 +1,10 @@
+# /boot/loader/entries/dpdk.conf (or /efi/loader/entries/) - systemd-boot
+# Type #1 Boot Loader Specification entry with the DPDK parameters.
+# With kernel-install, put the options in /etc/kernel/cmdline instead
+# (see kernel-cmdline.example) and run: kernel-install add $(uname -r) /lib/modules/$(uname -r)/vmlinuz
+# With a Unified Kernel Image (UKI) the command line is embedded in the
+# image: ukify build --cmdline @/etc/kernel/cmdline ...
+title   Linux (DPDK host)
+linux   /vmlinuz-linux
+initrd  /initramfs-linux.img
+options root=UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx ro default_hugepagesz=1G hugepagesz=1G hugepages=8 intel_iommu=on iommu=pt isolcpus=managed_irq,domain,2-7 nohz_full=2-7 rcu_nocbs=2-7 irqaffinity=0-1

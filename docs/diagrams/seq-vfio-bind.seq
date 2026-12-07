@@ -1,0 +1,16 @@
+title: Handing a NIC to DPDK with VFIO
+participant ADM "admin\n(bind-nic.sh)" app
+participant SYS "sysfs / PCI core" kernel
+participant KD "kernel driver\n(ixgbe)" kernel
+participant VF "vfio-pci" kernel
+participant APP "DPDK EAL" app
+ADM -> SYS : ip link set eth1 down
+ADM -> SYS : echo vfio-pci > .../0000:04:00.0/driver_override
+ADM -> KD : echo 0000:04:00.0 > /sys/bus/pci/drivers/ixgbe/unbind
+KD --> SYS : netdev eth1 removed, IRQs freed
+ADM -> SYS : echo 0000:04:00.0 > /sys/bus/pci/drivers_probe
+SYS -> VF : probe: device joins /dev/vfio/<group>
+APP -> VF : open container, VFIO_SET_IOMMU, open group
+APP -> VF : VFIO_IOMMU_MAP_DMA for every hugepage
+APP -> VF : get device fd, mmap BAR0
+note APP : device now driven from user space; unbind + drivers_probe gives it back

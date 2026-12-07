@@ -1,0 +1,34 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=11, nodesep=0.15, ranksep=0.3];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9.5, fillcolor="#eef3fb", color="#4a6fa5", width=1.4];
+  edge  [style=invis];
+
+  subgraph cluster_app { label="Applications"; style="rounded,filled"; fillcolor="#f6faf6"; color="#4a8a4a";
+    a1 [label="testpmd, l2fwd, l3fwd\n(examples)", fillcolor="#e6f4e6", color="#4a8a4a"];
+    a2 [label="OVS-DPDK, VPP, grout\n(virtual switch/router)", fillcolor="#e6f4e6", color="#4a8a4a"];
+    a3 [label="5G UPF, firewall,\nload balancer, IDS", fillcolor="#e6f4e6", color="#4a8a4a"];
+    a4 [label="TRex, pktgen,\nMoonGen (generators)", fillcolor="#e6f4e6", color="#4a8a4a"];
+  }
+  subgraph cluster_cls { label="Device classes (generic APIs)"; style="rounded"; color="#4a6fa5";
+    c1 [label="ethdev\n+ rte_flow, rte_mtr, rte_tm"]; c2 [label="cryptodev\nsecurity, ipsec"];
+    c3 [label="eventdev\n(scheduling)"]; c4 [label="compressdev, regexdev,\ndmadev, bbdev, mldev, gpudev"];
+  }
+  subgraph cluster_lib { label="Libraries"; style="rounded"; color="#4a6fa5";
+    l1 [label="mbuf, mempool,\nring, stack"]; l2 [label="hash, lpm, fib, rib,\nacl, member, efd"];
+    l3 [label="ip_frag, gro, gso,\nnet, pdcp, reorder"]; l4 [label="graph/node, pipeline,\nsched, meter, metrics"];
+    l5 [label="telemetry, pdump,\npcapng, latencystats, trace"];
+  }
+  subgraph cluster_eal { label="EAL - Environment Abstraction Layer"; style="rounded,filled"; fillcolor="#fff8ec"; color="#b5852b";
+    e1 [label="memory: hugepages,\nmemsegs, malloc heaps,\nmemzones, IOVA", fillcolor="#fff4e0", color="#b5852b"];
+    e2 [label="lcores, threads,\naffinity, launch", fillcolor="#fff4e0", color="#b5852b"];
+    e3 [label="buses: pci, vdev,\nauxiliary, vmbus...", fillcolor="#fff4e0", color="#b5852b"];
+    e4 [label="timers (TSC/HPET),\nlogs, interrupts,\nmulti-process", fillcolor="#fff4e0", color="#b5852b"];
+  }
+  subgraph cluster_drv { label="Drivers (PMDs)"; style="rounded,filled"; fillcolor="#fdf6f0"; color="#b5652b";
+    d1 [label="net: ice, i40e, ixgbe,\nmlx5, bnxt, cnxk, ena,\ngve, virtio, af_xdp, tap...", fillcolor="#fdf0e6", color="#b5652b"];
+    d2 [label="crypto: ipsec_mb,\nqat, mlx5, cnxk...", fillcolor="#fdf0e6", color="#b5652b"];
+    d3 [label="event, dma, mempool,\nbaseband, raw...", fillcolor="#fdf0e6", color="#b5652b"];
+  }
+  k [label="Linux kernel: vfio-pci / uio / bifurcated driver (mlx5) + hugetlbfs + IOMMU", fillcolor="#f1eafa", color="#7a5aa5", width=6];
+  a1 -> c1; c1 -> l1; l1 -> e1; e1 -> d1; d1 -> k;
+}
